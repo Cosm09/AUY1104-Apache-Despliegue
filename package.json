@@ -1,0 +1,10 @@
+{
+  "name": "apache-app",
+  "version": "1.0.0",
+  "description": "Servidor Apache estatico para evaluacion",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo 'No hay tests configurados para Apache, pasando de largo...'"
+  },
+  "dependencies": {}
+}
