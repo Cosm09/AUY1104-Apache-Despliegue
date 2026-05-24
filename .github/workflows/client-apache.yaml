@@ -1,0 +1,19 @@
+name: Desplegar Apache desde el repositorio cliente
+
+on:
+  push:
+    tags:
+      - 'v*' # Se activa al subir un tag como v1.0.0
+
+jobs:
+  usar-receta-compartida:
+    name: Delegar despliegue a SharedWorkflows
+    uses: Cosm09/AUY1104-Jos-Osorio-Main/.github/workflows/deploy-api.yaml@main
+    with:
+      image-name: apache-app  # El nombre que tendrá en Docker Hub
+      image-tag: ${{ github.ref_name }}
+      k3s-server-public-ip: ${{ vars.K3S_SERVER_PUBLIC_IP }}
+    secrets:
+      DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+      DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+      EA2_SSH_PRIVATE_KEY: ${{ secrets.EA2_SSH_PRIVATE_KEY }}
