@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: apache
-        image: tu-usuario-dockerhub/apache-app:latest  # Cambia 'tu-usuario-dockerhub' por el tuyo real
+        image: cosm09/apache-app:latest  
         ports:
         - containerPort: 80
 ---
